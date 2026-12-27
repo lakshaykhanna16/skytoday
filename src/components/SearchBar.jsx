@@ -17,12 +17,6 @@ function SearchBar({ searchQuery, setSearchQuery, onSearch, suggestions, handleS
                         placeholder="Search city... e.g. London"
                         value={searchQuery}
                         aria-label="Search locations"
-                        onKeyDown={(event) => {
-                            if (event.key === 'Enter') {
-                                event.preventDefault()
-                                onSearch()
-                            }
-                        }}
                         onChange={(event) => setSearchQuery(event.target.value)}
                     />
                     {suggestions.length > 0 && (

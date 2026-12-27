@@ -1,10 +1,11 @@
 import '../styles/WeatherCard.css'
 import { getWeatherDescription, getWeatherIcon } from '../utils/weather'
 
-function Card({ weather }) {
+function Card({ weather, locationName }) {
     return (
         <article className="weather-card">
             <h2>Current Weather</h2>
+            <h3>{locationName}</h3>
 
             <p className="date">
                 {new Date(weather.current.time).toLocaleString()}

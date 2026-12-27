@@ -10,6 +10,7 @@ function App() {
     const [loading, setLoading] = useState(false)
     const [error, setError] = useState('')
     const [suggestions, setSuggestions] = useState([])
+    const [locationName, setLocationName] = useState('')
 
     useEffect(() => {
         if (!location) return
@@ -44,6 +45,7 @@ function App() {
             latitude: city.latitude,
             longitude: city.longitude,
         })
+        setLocationName(`${city.name}, ${city.country}`)
         setSearchQuery(city.name)
         setSuggestions([])
         setError('')
@@ -54,13 +56,32 @@ function App() {
         setSuggestions([])
     }
 
-    function handleGetLocation() {
+    async function handleGetLocation() {
         navigator.geolocation.getCurrentPosition(
-            (position) => {
-                setLocation({
-                    latitude: position.coords.latitude,
-                    longitude: position.coords.longitude,
-                })
+            async (position) => {
+                const latitude = position.coords.latitude
+                const longitude = position.coords.longitude
+
+                const url = `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${latitude}&longitude=${longitude}&localityLanguage=en`
+
+                try {
+                    const response = await fetch(url)
+
+                    if (!response.ok) {
+                        throw new Error('Failed to identify your location')
+                    }
+
+                    const data = await response.json()
+
+                    const city = data.city || data.locality || data.principalSubdivision
+                    const country = data.countryName
+
+                    setLocationName(`${city}, ${country}`)
+                    setLocation({ latitude, longitude })
+
+                } catch (err) {
+                    setError(err.message)
+                }
             },
             (positionError) => {
                 setError(positionError.message)
@@ -143,7 +164,7 @@ function App() {
 
             {weather && (
                 <section className="weather-result">
-                    <WeatherCard weather={weather} />
+                    <WeatherCard weather={weather} locationName={locationName} />
                 </section>
             )}
 

@@ -1,18 +1,19 @@
 # SkyToday
 
-A responsive weather app that displays current local weather using your browser's location and the [Open-Meteo API](https://open-meteo.com/).
+A responsive weather app for checking current conditions at your location or in a city you search for.
 
 **Live app:** [skytoday.vercel.app](https://skytoday.vercel.app)
 
 ## Features
 
-- Get current weather for your location, with browser permission
+- Get weather for your current location, with browser permission
+- Search for a city and choose from matching locations
 - View temperature, feels-like temperature, humidity, and wind speed
 - See a weather description and matching icon for current conditions
 - Responsive layout for desktop and mobile screens
 - Loading and error states while weather data is retrieved
 
-> City search and forecast views are not implemented yet. Weather is currently loaded for your browser's location.
+Press **Enter** or click **Search** to find a city. Choose a result to load its current weather.
 
 ## Tech Stack
 
@@ -20,7 +21,8 @@ A responsive weather app that displays current local weather using your browser'
 - JavaScript (ES modules)
 - Vite
 - CSS
-- Open-Meteo Forecast API
+- Open-Meteo Forecast and Geocoding APIs
+- BigDataCloud reverse geocoding for naming your current location
 
 ## Getting Started
 
@@ -53,7 +55,13 @@ The browser will ask for location permission when you choose **Use my current lo
 
 ## Weather Data
 
-SkyToday requests current conditions from Open-Meteo using the latitude and longitude returned by the browser's Geolocation API. No API key is required for the current endpoint. Weather codes are translated into descriptions and icons in `src/utils/weather.js`.
+SkyToday uses:
+
+- The Open-Meteo Geocoding API to search for cities
+- The Open-Meteo Forecast API to retrieve current conditions by latitude and longitude
+- The BigDataCloud reverse-geocoding endpoint to display a name for your current location
+
+Weather codes are translated into descriptions and icons in `src/utils/weather.js`.
 
 ## Project Structure
 
@@ -79,7 +87,7 @@ skytoday/
         └── weather.js
 ```
 
-- `App.jsx` owns application state, browser geolocation, and the weather request.
+- `App.jsx` owns application state, city search, browser geolocation, and the weather request.
 - `components/` contains the page header, search UI, and current-weather card.
 - `styles/` contains global styles and component stylesheets.
 - `utils/weather.js` maps Open-Meteo weather codes to user-facing descriptions and icons.
