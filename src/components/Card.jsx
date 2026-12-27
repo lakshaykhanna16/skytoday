@@ -1,4 +1,5 @@
 import '../styles/Card.css'
+import { getWeatherDescription, getWeatherIcon } from '../utils/weather'
 
 function Card({ weather }) {
     return (
@@ -9,12 +10,17 @@ function Card({ weather }) {
                 {new Date(weather.current.time).toLocaleString()}
             </p>
 
-            <p className="temperature">
-                {weather.current.temperature_2m}°C
-            </p>
+            <div className="temperature-row">
+                <p className="temperature">
+                    {weather.current.temperature_2m}°C
+                </p>
+                <span className="weather-icon" aria-hidden="true">
+                    {getWeatherIcon(weather.current.weather_code)}
+                </span>
+            </div>
 
             <p className="condition">
-                Weather code: {weather.current.weather_code}
+                {getWeatherDescription(weather.current.weather_code)}
             </p>
 
             <p>

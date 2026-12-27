@@ -21,16 +21,28 @@
 }
 
 .weather-card .temperature {
-    margin: 25px 0 5px;
+    margin: 0;
     font-family: 'Manrope', sans-serif;
     font-size: 58px;
     font-weight: 800;
     color: #20385e;
 }
 
+.temperature-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 25px 0 5px;
+}
+
 .weather-card .condition {
     color: #718096;
     margin-bottom: 25px;
+}
+
+.weather-icon {
+    font-size: 64px;
+    line-height: 1;
 }
 
 .weather-details {
