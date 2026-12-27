@@ -2,8 +2,13 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 25px 0;
+    gap: 32px;
+    padding: 20px 0;
     border-bottom: 1px solid #e5e9f0;
+}
+
+.header-brand {
+    flex-shrink: 0;
 }
 
 .brand {
@@ -24,12 +29,13 @@
 .app-header p {
     color: #8490a3;
     font-size: 13px;
+    margin-top: 4px;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 700px) {
     .app-header {
         align-items: flex-start;
         flex-direction: column;
-        gap: 7px;
+        gap: 18px;
     }
 }

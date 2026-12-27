@@ -1,14 +1,22 @@
 import '../styles/Header.css'
+import SearchBar from './SearchBar'
 
-function Header({ title, subtitle }) {
+function Header({ title, subtitle, searchQuery, setSearchQuery }) {
     return (
         <header className="app-header">
-            <a className="brand" href="/">
-                <span className="brand-icon">☀</span>
-                <span>{title}</span>
-            </a>
+            <div className="header-brand">
+                <a className="brand" href="/">
+                    <span className="brand-icon">☀</span>
+                    <span>{title}</span>
+                </a>
 
-            <p>{subtitle}</p>
+                <p>{subtitle}</p>
+            </div>
+
+            <SearchBar
+                searchQuery={searchQuery}
+                setSearchQuery={setSearchQuery}
+            />
         </header>
     )
 }

@@ -1,21 +1,7 @@
 .search-section {
-    max-width: 650px;
-    margin: 55px auto 0;
-}
-
-.search-heading {
-    margin-bottom: 18px;
-}
-
-.search-heading h2 {
-    font-family: 'Manrope', sans-serif;
-    font-size: 21px;
-    margin-bottom: 5px;
-}
-
-.search-heading p {
-    color: #7b8799;
-    font-size: 14px;
+    flex: 1;
+    width: 100%;
+    min-width: 0;
 }
 
 .search-controls {

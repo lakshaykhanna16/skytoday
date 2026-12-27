@@ -3,11 +3,6 @@ import '../styles/SearchBar.css'
 function SearchBar({ searchQuery, setSearchQuery }) {
     return (
         <section className="search-section">
-            <div className="search-heading">
-                <h2>Explore another city</h2>
-                <p>Curious about the weather somewhere else?</p>
-            </div>
-
             <div className="search-controls">
                 <input
                     id="city-search"
