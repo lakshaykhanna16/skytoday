@@ -4,6 +4,7 @@ import {
     getWeatherIcon,
     getWindDirection,
 } from '../utils/weather'
+import HourlyForecast from './HourlyForecast'
 
 function formatLocalTime(dateString, timezone, utcOffsetSeconds, includeWeekday = false) {
     const utcDate = new Date(`${dateString}Z`)
@@ -75,6 +76,8 @@ function Card({ weather, locationName }) {
                     </strong>
                 </div>
             </div>
+
+            <HourlyForecast weather={weather} />
         </article>
     )
 }

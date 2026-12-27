@@ -1,0 +1,81 @@
+.hourly-forecast {
+    width: 100%;
+    min-width: 0;
+    margin-top: 30px;
+    padding-top: 24px;
+    border-top: 1px solid #edf0f5;
+}
+
+.hourly-forecast h2 {
+    margin: 0 0 18px;
+    color: #20385e;
+    font-family: 'Manrope', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.hourly-list {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding: 2px 2px 12px;
+    scrollbar-width: thin;
+}
+
+.hourly-item {
+    display: flex;
+    min-width: 86px;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 10px;
+    border: 1px solid #edf0f5;
+    border-radius: 16px;
+    background: #f7f9fc;
+    color: #20385e;
+    text-align: center;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.hourly-item:hover {
+    background: #eef4ff;
+    transform: translateY(-3px);
+}
+
+.hourly-item p {
+    margin: 0;
+    color: #718096;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.hourly-icon {
+    font-size: 28px;
+    line-height: 1;
+}
+
+.hourly-item strong {
+    font-size: 18px;
+}
+
+.hourly-item small {
+    color: #718096;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+    .hourly-forecast {
+        margin-top: 24px;
+        padding-top: 20px;
+    }
+
+    .hourly-list {
+        gap: 9px;
+    }
+
+    .hourly-item {
+        min-width: 78px;
+        padding: 12px 8px;
+    }
+}
