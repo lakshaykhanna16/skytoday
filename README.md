@@ -1,69 +1,96 @@
 # SkyToday
 
-A responsive weather app for checking current conditions at your location or in a city you search for.
+A clean, responsive weather application built with **React** that helps you check current weather conditions and explore the next 24 hours for any location.
 
-**Live app:** [skytoday.vercel.app](https://skytoday.vercel.app)
+\<p align="center">
+&#x20; \<a href="[https://skytoday.vercel.app](https://skytoday.vercel.app)">\<strong>Live Demo →\</strong>\</a>
+&#x20; \&nbsp;·\&nbsp;
+&#x20; \<a href="[https://github.com/lakshaykhanna16/skytoday](https://github.com/lakshaykhanna16/skytoday)">Source Code\</a>
+\</p>
+
+\<p align="center">
+&#x20; \<img src="[https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white](https://img.shields.io/badge/React-19-149eca?logo=react\&logoColor=white)" alt="React 19" />
+&#x20; \<img src="[https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white](https://img.shields.io/badge/Vite-8-646cff?logo=vite\&logoColor=white)" alt="Vite" />
+&#x20; \<img src="[https://img.shields.io/badge/JavaScript-ES6%2B-f7df1e?logo=javascript&logoColor=222](https://img.shields.io/badge/JavaScript-ES6%2B-f7df1e?logo=javascript\&logoColor=222)" alt="JavaScript" />
+&#x20; \<img src="[https://img.shields.io/badge/Deployment-Vercel-000?logo=vercel&logoColor=white](https://img.shields.io/badge/Deployment-Vercel-000?logo=vercel\&logoColor=white)" alt="Vercel" />
+\</p>
+
+---
+
+## Overview
+
+SkyToday lets you find weather information using your device's current location or by searching for a city. It presents essential weather details in a simple interface, alongside a horizontally scrollable hourly forecast.
+
+The project was built as a hands-on introduction to React, API integration, component-based development, and deploying a frontend application.
 
 ## Features
 
-- Get weather for your current location, with browser permission
-- Search for a city and choose from matching locations
-- View temperature, feels-like temperature, humidity, and wind speed
-- View wind direction, sunrise, and sunset
-- Scroll through the next 24 hours of temperatures, weather icons, and rain chances
-- See a weather description and matching icon for current conditions
-- Responsive layout for desktop and mobile screens
-- Loading and error states while weather data is retrieved
-
-Press **Enter** or click **Search** to find a city. Choose a result to load its weather. Scroll the hourly forecast horizontally to see upcoming hours.
+- **City search** — search for locations and choose from matching results.
+- **Current location** — use browser geolocation to retrieve weather for your location.
+- **Current conditions** — view temperature, feels-like temperature, humidity, and weather conditions.
+- **Wind information** — check wind speed and direction.
+- **Sunrise and sunset** — see local sunrise and sunset times for the selected location.
+- **24-hour forecast** — scroll through upcoming hourly temperatures, weather icons, and precipitation probabilities.
+- **Responsive interface** — layouts adapt to desktop and mobile screens.
+- **User feedback** — loading indicators and helpful error messages for search and location requests.
 
 ## Tech Stack
 
-- React
-- JavaScript (ES modules)
-- Vite
-- CSS
-- Open-Meteo Forecast and Geocoding APIs
-- BigDataCloud reverse geocoding for naming your current location
+| Technology              | Purpose                                |
+| ----------------------- | -------------------------------------- |
+| React 19                | UI components and application state    |
+| JavaScript (ES modules) | Application logic                      |
+| Vite                    | Development server and build tooling   |
+| CSS                     | Styling and responsive layouts         |
+| Open-Meteo APIs         | City search and weather data           |
+| BigDataCloud API        | Reverse geocoding for current location |
+| Vercel                  | Production deployment                  |
 
 ## Getting Started
 
 ### Prerequisites
 
-- Node.js
+- [Node.js](https://nodejs.org/) (LTS recommended)
 - npm
 
-### Run locally
+### Installation
+
+Clone the repository and install its dependencies:
 
 ```bash
 git clone https://github.com/lakshaykhanna16/skytoday.git
 cd skytoday
 npm install
+```
+
+### Run locally
+
+```bash
 npm run dev
 ```
 
-Open the local URL printed by Vite, usually [http://localhost:5173](http://localhost:5173).
+Open the local URL printed by Vite (usually [http://localhost:5173](http://localhost:5173)).
 
-The browser will ask for location permission when you choose **Use my current location**. Geolocation requires a secure context; `localhost` is supported for local development.
+To use **Use my current location**, allow location access when your browser asks. Browser geolocation requires a secure context; `localhost` is supported during local development.
 
 ## Available Scripts
 
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Start the Vite development server |
-| `npm run build` | Create a production build in `dist/` |
+| Command           | Description                          |
+| ----------------- | ------------------------------------ |
+| `npm run dev`     | Start the local development server   |
+| `npm run build`   | Build the application for production |
 | `npm run preview` | Preview the production build locally |
-| `npm run lint` | Run ESLint |
+| `npm run lint`    | Run ESLint checks                    |
 
-## Weather Data
+## APIs & Data
 
-SkyToday uses:
+SkyToday uses public APIs and does not require an API key for its current integrations.
 
-- The Open-Meteo Geocoding API to search for cities
-- The Open-Meteo Forecast API to retrieve current conditions, the next 24 hours of hourly data, and daily forecast data for seven days
-- The BigDataCloud reverse-geocoding endpoint to display a name for your current location
+- [**Open-Meteo Geocoding API**](https://open-meteo.com/en/docs/geocoding-api) — finds matching cities and their coordinates.
+- [**Open-Meteo Forecast API**](https://open-meteo.com/en/docs) — provides current weather, hourly forecast values, sunrise, and sunset.
+- [**BigDataCloud Reverse Geocoding API**](https://www.bigdatacloud.com/free-api/free-reverse-geocode-to-city-api) — converts the device's coordinates into a readable location name.
 
-The app displays current conditions, sunrise and sunset, and an hourly scroll forecast. The daily response also includes high/low temperatures, weather codes, and precipitation probabilities. Weather codes are translated into descriptions and icons in `src/utils/weather.js`.
+Weather codes returned by Open-Meteo are mapped to readable descriptions and emoji icons in `src/utils/weather.js`.
 
 ## Project Structure
 
@@ -72,6 +99,7 @@ skytoday/
 ├── index.html
 ├── package.json
 ├── package-lock.json
+├── vite.config.js
 └── src/
     ├── App.jsx
     ├── main.jsx
@@ -91,15 +119,17 @@ skytoday/
         └── weather.js
 ```
 
-- `App.jsx` owns application state, city search, browser geolocation, and the weather request.
-- `components/` contains the page header, search UI, current-weather card, and scrollable hourly forecast.
-- `styles/` contains global styles and component stylesheets.
-- `utils/weather.js` maps Open-Meteo weather codes to user-facing descriptions and icons.
+## Acknowledgements
 
-## Data Source
-
-Weather data is provided by [Open-Meteo](https://open-meteo.com/). SkyToday sends location coordinates to its forecast endpoint only after the user requests location-based weather.
+- Weather data and city geocoding by [Open-Meteo](https://open-meteo.com/).
+- Reverse geocoding by [BigDataCloud](https://www.bigdatacloud.com/).
 
 ## Author
 
-[Lakshay Khanna](https://github.com/lakshaykhanna16)
+**Lakshay Khanna**
+
+[GitHub](https://github.com/lakshaykhanna16) · [LinkedIn](https://www.linkedin.com/)
+
+---
+
+\<p align="center">   Made with React and a little curiosity. \</p>
