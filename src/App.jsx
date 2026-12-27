@@ -9,7 +9,7 @@ function App() {
     const [weather, setWeather] = useState(null)
     const [loading, setLoading] = useState(false)
     const [error, setError] = useState('')
-
+    const [suggestions, setSuggestions] = useState([])
 
     useEffect(() => {
         if (!location) return
@@ -17,10 +17,10 @@ function App() {
         async function fetchWeather() {
             setLoading(true)
             setError('')
+            setWeather(null)
 
             try {
                 const url = `https://api.open-meteo.com/v1/forecast?latitude=${location.latitude}&longitude=${location.longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&timezone=auto`
-
                 const response = await fetch(url)
 
                 if (!response.ok) {
@@ -28,30 +28,72 @@ function App() {
                 }
 
                 const data = await response.json()
-
                 setWeather(data)
-
             } catch (err) {
                 setError(err.message)
             } finally {
                 setLoading(false)
             }
         }
+
         fetchWeather()
     }, [location])
+
+    function handleSelectCity(city) {
+        setLocation({
+            latitude: city.latitude,
+            longitude: city.longitude,
+        })
+        setSearchQuery(city.name)
+        setSuggestions([])
+        setError('')
+    }
+
+    function handleSearchQueryChange(query) {
+        setSearchQuery(query)
+        setSuggestions([])
+    }
 
     function handleGetLocation() {
         navigator.geolocation.getCurrentPosition(
             (position) => {
-                const latitude = position.coords.latitude
-                const longitude = position.coords.longitude
-                setLocation({ latitude, longitude })
+                setLocation({
+                    latitude: position.coords.latitude,
+                    longitude: position.coords.longitude,
+                })
             },
-            (error) => {
-                setError(error.message)
+            (positionError) => {
+                setError(positionError.message)
             }
         )
     }
+
+    async function handleSearch() {
+        const query = searchQuery.trim()
+
+        if (!query) {
+            setSuggestions([])
+            return
+        }
+
+        setError('')
+
+        try {
+            const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=5&language=en&format=json`
+            const response = await fetch(url)
+
+            if (!response.ok) {
+                throw new Error('Failed to search locations')
+            }
+
+            const data = await response.json()
+            setSuggestions(data.results || [])
+        } catch (err) {
+            setSuggestions([])
+            setError(err.message)
+        }
+    }
+
 
     return (
         <main className="app">
@@ -59,7 +101,10 @@ function App() {
                 title="SkyToday"
                 subtitle="A little closer to the sky."
                 searchQuery={searchQuery}
-                setSearchQuery={setSearchQuery}
+                setSearchQuery={handleSearchQueryChange}
+                onSearch={handleSearch}
+                suggestions={suggestions}
+                handleSelectCity={handleSelectCity}
             />
 
             {!weather && (

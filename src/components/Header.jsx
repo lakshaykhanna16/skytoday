@@ -1,7 +1,7 @@
 import '../styles/Header.css'
 import SearchBar from './SearchBar'
 
-function Header({ title, subtitle, searchQuery, setSearchQuery }) {
+function Header({ title, subtitle, searchQuery, setSearchQuery, onSearch, suggestions, handleSelectCity }) {
     return (
         <header className="app-header">
             <div className="header-brand">
@@ -16,6 +16,9 @@ function Header({ title, subtitle, searchQuery, setSearchQuery }) {
             <SearchBar
                 searchQuery={searchQuery}
                 setSearchQuery={setSearchQuery}
+                onSearch={onSearch}
+                suggestions={suggestions}
+                handleSelectCity={handleSelectCity}
             />
         </header>
     )
