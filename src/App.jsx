@@ -11,6 +11,8 @@ function App() {
     const [error, setError] = useState('')
     const [suggestions, setSuggestions] = useState([])
     const [locationName, setLocationName] = useState('')
+    const [searchLoading, setSearchLoading] = useState(false)
+    const [locationLoading, setLocationLoading] = useState(false)
 
     useEffect(() => {
         if (!location) return
@@ -21,7 +23,7 @@ function App() {
             setWeather(null)
 
             try {
-                const url = `https://api.open-meteo.com/v1/forecast?latitude=${location.latitude}&longitude=${location.longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&timezone=auto`
+                const url = `https://api.open-meteo.com/v1/forecast?latitude=${location.latitude}&longitude=${location.longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m&daily=sunrise,sunset&timezone=auto&forecast_days=1`
                 const response = await fetch(url)
 
                 if (!response.ok) {
@@ -57,10 +59,22 @@ function App() {
     }
 
     async function handleGetLocation() {
+        if (!navigator.geolocation) {
+            setError('Geolocation is not supported by this browser.')
+            return
+        }
+
+        setLocationLoading(true)
+        setError('')
+
         navigator.geolocation.getCurrentPosition(
             async (position) => {
                 const latitude = position.coords.latitude
                 const longitude = position.coords.longitude
+
+                setLocation({ latitude, longitude })
+                setLocationName('Your current location')
+                setSuggestions([])
 
                 const url = `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${latitude}&longitude=${longitude}&localityLanguage=en`
 
@@ -68,23 +82,38 @@ function App() {
                     const response = await fetch(url)
 
                     if (!response.ok) {
-                        throw new Error('Failed to identify your location')
+                        throw new Error('Could not identify your location.')
                     }
 
                     const data = await response.json()
-
                     const city = data.city || data.locality || data.principalSubdivision
                     const country = data.countryName
 
-                    setLocationName(`${city}, ${country}`)
-                    setLocation({ latitude, longitude })
-
+                    if (city && country) {
+                        setLocationName(`${city}, ${country}`)
+                    } else if (city || country) {
+                        setLocationName(city || country)
+                    }
                 } catch (err) {
-                    setError(err.message)
+                    console.error('Reverse geocoding failed:', err)
+                } finally {
+                    setLocationLoading(false)
                 }
             },
             (positionError) => {
-                setError(positionError.message)
+                const messages = {
+                    1: 'Location permission was denied. Allow location access in your browser settings.',
+                    2: 'Your location is currently unavailable. Please try again.',
+                    3: 'Location request timed out. Please try again.',
+                }
+
+                setError(messages[positionError.code] || 'Unable to get your location.')
+                setLocationLoading(false)
+            },
+            {
+                enableHighAccuracy: false,
+                timeout: 10000,
+                maximumAge: 300000,
             }
         )
     }
@@ -94,9 +123,12 @@ function App() {
 
         if (!query) {
             setSuggestions([])
+            setError('Please enter a city name.')
             return
         }
 
+        setSearchLoading(true)
+        setSuggestions([])
         setError('')
 
         try {
@@ -108,10 +140,18 @@ function App() {
             }
 
             const data = await response.json()
+
+            if (!data.results || data.results.length === 0) {
+                setError('No matching locations found.')
+                return
+            }
+
             setSuggestions(data.results || [])
         } catch (err) {
             setSuggestions([])
             setError(err.message)
+        } finally {
+            setSearchLoading(false)
         }
     }
 
@@ -127,6 +167,14 @@ function App() {
                 suggestions={suggestions}
                 handleSelectCity={handleSelectCity}
             />
+
+            {searchLoading && (
+                <p className="status-message">Searching locations...</p>
+            )}
+
+            {locationLoading && (
+                <p className="status-message">Finding your location...</p>
+            )}
 
             {!weather && (
                 <section className="hero-section">
@@ -165,6 +213,9 @@ function App() {
             {weather && (
                 <section className="weather-result">
                     <WeatherCard weather={weather} locationName={locationName} />
+                    <button className="location-button" type="button" onClick={handleGetLocation}>
+                        Use my current location
+                    </button>
                 </section>
             )}
 

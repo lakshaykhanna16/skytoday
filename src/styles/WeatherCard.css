@@ -12,6 +12,8 @@
     font-family: 'Manrope', sans-serif;
     font-size: 25px;
     color: #20385e;
+    margin-bottom: 5px;
+    overflow-wrap: anywhere;
 }
 
 .weather-card .date {
@@ -40,6 +42,11 @@
     margin-bottom: 25px;
 }
 
+.weather-card .feels-like {
+    margin-bottom: 24px;
+    color: #718096;
+}
+
 .weather-icon {
     font-size: 64px;
     line-height: 1;
@@ -59,7 +66,25 @@
     font-size: 12px;
 }
 
+.weather-detail {
+    min-width: 0;
+}
+
 .weather-detail strong {
     font-size: 16px;
     color: #344968;
+}
+
+@media (max-width: 450px) {
+    .weather-card {
+        padding: 22px;
+    }
+
+    .weather-card .temperature {
+        font-size: 48px;
+    }
+
+    .weather-icon {
+        font-size: 52px;
+    }
 }

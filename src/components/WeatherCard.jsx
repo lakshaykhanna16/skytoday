@@ -1,45 +1,77 @@
 import '../styles/WeatherCard.css'
-import { getWeatherDescription, getWeatherIcon } from '../utils/weather'
+import {
+    getWeatherDescription,
+    getWeatherIcon,
+    getWindDirection,
+} from '../utils/weather'
+
+function formatLocalTime(dateString, timezone, utcOffsetSeconds, includeWeekday = false) {
+    const utcDate = new Date(`${dateString}Z`)
+    const actualDate = new Date(utcDate.getTime() - utcOffsetSeconds * 1000)
+
+    return new Intl.DateTimeFormat(undefined, {
+        ...(includeWeekday && { weekday: 'long' }),
+        hour: 'numeric',
+        minute: '2-digit',
+        timeZone: timezone,
+    }).format(actualDate)
+}
 
 function Card({ weather, locationName }) {
+    const { current, daily, timezone, utc_offset_seconds: utcOffsetSeconds } = weather
+
     return (
         <article className="weather-card">
-            <h2>Current Weather</h2>
-            <h3>{locationName}</h3>
+            <h2>{locationName}</h2>
 
             <p className="date">
-                {new Date(weather.current.time).toLocaleString()}
+                {formatLocalTime(current.time, timezone, utcOffsetSeconds, true)}
             </p>
 
             <div className="temperature-row">
                 <p className="temperature">
-                    {weather.current.temperature_2m}°C
+                    {Math.round(current.temperature_2m)}°C
                 </p>
                 <span className="weather-icon" aria-hidden="true">
-                    {getWeatherIcon(weather.current.weather_code)}
+                    {getWeatherIcon(current.weather_code)}
                 </span>
             </div>
 
             <p className="condition">
-                {getWeatherDescription(weather.current.weather_code)}
+                {getWeatherDescription(current.weather_code)}
             </p>
 
-            <p>
-                Feels like: {weather.current.apparent_temperature}°C
+            <p className="feels-like">
+                Feels like: {Math.round(current.apparent_temperature)}°C
             </p>
 
             <div className="weather-details">
                 <div className="weather-detail">
                     <p>Humidity</p>
-                    <strong>
-                        {weather.current.relative_humidity_2m}%
-                    </strong>
+                    <strong>{current.relative_humidity_2m}%</strong>
                 </div>
 
                 <div className="weather-detail">
                     <p>Wind speed</p>
+                    <strong>{current.wind_speed_10m} km/h</strong>
+                </div>
+
+                <div className="weather-detail">
+                    <p>Wind direction</p>
+                    <strong>{getWindDirection(current.wind_direction_10m)}</strong>
+                </div>
+
+                <div className="weather-detail">
+                    <p>Sunrise</p>
                     <strong>
-                        {weather.current.wind_speed_10m} km/h
+                        {formatLocalTime(daily.sunrise[0], timezone, utcOffsetSeconds)}
+                    </strong>
+                </div>
+
+                <div className="weather-detail">
+                    <p>Sunset</p>
+                    <strong>
+                        {formatLocalTime(daily.sunset[0], timezone, utcOffsetSeconds)}
                     </strong>
                 </div>
             </div>

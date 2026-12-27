@@ -9,6 +9,7 @@ A responsive weather app for checking current conditions at your location or in 
 - Get weather for your current location, with browser permission
 - Search for a city and choose from matching locations
 - View temperature, feels-like temperature, humidity, and wind speed
+- View wind direction, sunrise, and sunset
 - See a weather description and matching icon for current conditions
 - Responsive layout for desktop and mobile screens
 - Loading and error states while weather data is retrieved
@@ -58,7 +59,7 @@ The browser will ask for location permission when you choose **Use my current lo
 SkyToday uses:
 
 - The Open-Meteo Geocoding API to search for cities
-- The Open-Meteo Forecast API to retrieve current conditions by latitude and longitude
+- The Open-Meteo Forecast API to retrieve current conditions, wind direction, sunrise, and sunset
 - The BigDataCloud reverse-geocoding endpoint to display a name for your current location
 
 Weather codes are translated into descriptions and icons in `src/utils/weather.js`.
