@@ -1,19 +1,19 @@
-# SkyToday
+# SkyToday 🌤️
 
 A clean, responsive weather application built with **React** that helps you check current weather conditions and explore the next 24 hours for any location.
 
-\<p align="center">
-&#x20; \<a href="[https://skytoday.vercel.app](https://skytoday.vercel.app)">\<strong>Live Demo →\</strong>\</a>
-&#x20; \&nbsp;·\&nbsp;
-&#x20; \<a href="[https://github.com/lakshaykhanna16/skytoday](https://github.com/lakshaykhanna16/skytoday)">Source Code\</a>
-\</p>
+<p align="center">
+  <a href="https://skytoday.vercel.app"><strong>Live Demo →</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/lakshaykhanna16/skytoday">Source Code</a>
+</p>
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white](https://img.shields.io/badge/React-19-149eca?logo=react\&logoColor=white)" alt="React 19" />
-&#x20; \<img src="[https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white](https://img.shields.io/badge/Vite-8-646cff?logo=vite\&logoColor=white)" alt="Vite" />
-&#x20; \<img src="[https://img.shields.io/badge/JavaScript-ES6%2B-f7df1e?logo=javascript&logoColor=222](https://img.shields.io/badge/JavaScript-ES6%2B-f7df1e?logo=javascript\&logoColor=222)" alt="JavaScript" />
-&#x20; \<img src="[https://img.shields.io/badge/Deployment-Vercel-000?logo=vercel&logoColor=white](https://img.shields.io/badge/Deployment-Vercel-000?logo=vercel\&logoColor=white)" alt="Vercel" />
-\</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white" alt="React 19" />
+  <img src="https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white" alt="Vite 8" />
+  <img src="https://img.shields.io/badge/JavaScript-ES6%2B-f7df1e?logo=javascript&logoColor=222" alt="JavaScript ES6+" />
+  <img src="https://img.shields.io/badge/Deployment-Vercel-000?logo=vercel&logoColor=white" alt="Deployed on Vercel" />
+</p>
 
 ---
 
@@ -36,15 +36,15 @@ The project was built as a hands-on introduction to React, API integration, comp
 
 ## Tech Stack
 
-| Technology              | Purpose                                |
-| ----------------------- | -------------------------------------- |
-| React 19                | UI components and application state    |
-| JavaScript (ES modules) | Application logic                      |
-| Vite                    | Development server and build tooling   |
-| CSS                     | Styling and responsive layouts         |
-| Open-Meteo APIs         | City search and weather data           |
-| BigDataCloud API        | Reverse geocoding for current location |
-| Vercel                  | Production deployment                  |
+| Technology | Purpose |
+| --- | --- |
+| React 19 | UI components and application state |
+| JavaScript (ES modules) | Application logic |
+| Vite | Development server and build tooling |
+| CSS | Styling and responsive layouts |
+| Open-Meteo APIs | City search and weather data |
+| BigDataCloud API | Reverse geocoding for current location |
+| Vercel | Production deployment |
 
 ## Getting Started
 
@@ -75,12 +75,12 @@ To use **Use my current location**, allow location access when your browser asks
 
 ## Available Scripts
 
-| Command           | Description                          |
-| ----------------- | ------------------------------------ |
-| `npm run dev`     | Start the local development server   |
-| `npm run build`   | Build the application for production |
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the local development server |
+| `npm run build` | Build the application for production |
 | `npm run preview` | Preview the production build locally |
-| `npm run lint`    | Run ESLint checks                    |
+| `npm run lint` | Run ESLint checks |
 
 ## APIs & Data
 
@@ -128,8 +128,8 @@ skytoday/
 
 **Lakshay Khanna**
 
-[GitHub](https://github.com/lakshaykhanna16) · [LinkedIn](https://www.linkedin.com/)
+[GitHub](https://github.com/lakshaykhanna16)
 
 ---
 
-\<p align="center">   Made with React and a little curiosity. \</p>
+<p align="center">Made with React and a little curiosity.</p>
