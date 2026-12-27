@@ -1,10 +1,15 @@
 import '../styles/Header.css'
-function Header(){
+
+function Header({ title, subtitle }) {
     return (
-      <header className="app-header">
-        <h1>SkyToday</h1>
-        <p>Your weather, at a glance.</p>
-      </header>
+        <header className="app-header">
+            <a className="brand" href="/">
+                <span className="brand-icon">☀</span>
+                <span>{title}</span>
+            </a>
+
+            <p>{subtitle}</p>
+        </header>
     )
 }
 

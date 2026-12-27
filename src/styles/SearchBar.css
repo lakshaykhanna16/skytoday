@@ -1,23 +1,64 @@
 .search-section {
-  max-width: 500px;
-  margin: 0 auto;
+    max-width: 650px;
+    margin: 55px auto 0;
 }
 
-.search-section label {
-  display: block;
-  margin-bottom: 10px;
-  font-weight: bold;
+.search-heading {
+    margin-bottom: 18px;
 }
 
-.search-section input {
-  width: 100%;
-  padding: 14px;
-  border: 1px solid #cccccc;
-  border-radius: 8px;
-  font-size: 16px;
-  outline: none;
+.search-heading h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 21px;
+    margin-bottom: 5px;
 }
 
-.search-section input:focus {
-  border-color: #3978d6;
+.search-heading p {
+    color: #7b8799;
+    font-size: 14px;
+}
+
+.search-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.search-controls input {
+    flex: 1;
+    min-width: 0;
+    padding: 15px 17px;
+    border: 1px solid #dce2ec;
+    border-radius: 10px;
+    outline: none;
+    background: white;
+    color: #18243a;
+    transition: border 0.2s, box-shadow 0.2s;
+}
+
+.search-controls input:focus {
+    border-color: #5378b9;
+    box-shadow: 0 0 0 3px #5378b91a;
+}
+
+.search-controls button {
+    padding: 0 24px;
+    border: none;
+    border-radius: 10px;
+    background: #20385e;
+    color: white;
+    font-weight: 600;
+}
+
+.search-controls button:hover {
+    background: #315fbd;
+}
+
+@media (max-width: 450px) {
+    .search-controls {
+        flex-direction: column;
+    }
+
+    .search-controls button {
+        padding: 14px;
+    }
 }

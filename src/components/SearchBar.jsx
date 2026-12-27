@@ -1,14 +1,26 @@
 import '../styles/SearchBar.css'
-function SearchBar() {
+
+function SearchBar({ searchQuery, setSearchQuery }) {
     return (
         <section className="search-section">
-            <label htmlFor="city-search">Search for a city</label>
+            <div className="search-heading">
+                <h2>Explore another city</h2>
+                <p>Curious about the weather somewhere else?</p>
+            </div>
 
-            <input
-                id="city-search"
-                type="text"
-                placeholder="Enter a city name..."
-            />
+            <div className="search-controls">
+                <input
+                    id="city-search"
+                    type="text"
+                    placeholder="Search city... e.g. London"
+                    value={searchQuery}
+                    onChange={(event) => setSearchQuery(event.target.value)}
+                />
+
+                <button type="button">
+                    Search
+                </button>
+            </div>
         </section>
     )
 }

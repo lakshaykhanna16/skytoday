@@ -1,4 +1,5 @@
 import '../styles/Card.css'
+
 function Card({ weather }) {
     return (
         <article className="weather-card">
@@ -6,7 +7,9 @@ function Card({ weather }) {
 
             <p className="date">{weather.date}</p>
 
-            <p className="temperature">{weather.temperature}°C</p>
+            <p className="temperature">
+                {weather.temperature}°C
+            </p>
 
             <p className="condition">{weather.condition}</p>
 
