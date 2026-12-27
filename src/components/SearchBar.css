@@ -1,0 +1,23 @@
+.search-section {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.search-section label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.search-section input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+  font-size: 16px;
+  outline: none;
+}
+
+.search-section input:focus {
+  border-color: #3978d6;
+}
