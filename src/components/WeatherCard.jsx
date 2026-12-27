@@ -1,4 +1,4 @@
-import '../styles/Card.css'
+import '../styles/WeatherCard.css'
 import { getWeatherDescription, getWeatherIcon } from '../utils/weather'
 
 function Card({ weather }) {

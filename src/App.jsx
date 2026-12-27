@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import './styles/App.css'
 import Header from './components/Header'
-import Card from './components/Card'
+import WeatherCard from './components/WeatherCard'
 
 function App() {
     const [location, setLocation] = useState(null)
@@ -62,29 +62,31 @@ function App() {
                 setSearchQuery={setSearchQuery}
             />
 
-            <section className="hero-section">
-                <p className="eyebrow">WEATHER, WHEREVER YOU ARE</p>
+            {!weather && (
+                <section className="hero-section">
+                    <p className="eyebrow">WEATHER, WHEREVER YOU ARE</p>
 
-                <h2>
-                    Know your sky.
-                    <br />
-                    Plan your day.
-                </h2>
+                    <h2>
+                        Know your sky.
+                        <br />
+                        Plan your day.
+                    </h2>
 
-                <p className="hero-description">
-                    Get real-time weather updates for your location
-                    or discover the weather anywhere in the world.
-                </p>
+                    <p className="hero-description">
+                        Get real-time weather updates for your location
+                        or discover the weather anywhere in the world.
+                    </p>
 
-                <button className="location-button" type="button" onClick={handleGetLocation}>
-                    <span>◎</span>
-                    Use my current location
-                </button>
+                    <button className="location-button" type="button" onClick={handleGetLocation}>
+                        <span>◎</span>
+                        Use my current location
+                    </button>
 
-                <p className="location-note">
-                    Your browser will ask for location permission.
-                </p>
-            </section>
+                    <p className="location-note">
+                        Your browser will ask for location permission.
+                    </p>
+                </section>
+            )}
 
             {loading && (
                 <p className="status-message">Getting your weather...</p>
@@ -96,7 +98,7 @@ function App() {
 
             {weather && (
                 <section className="weather-result">
-                    <Card weather={weather} />
+                    <WeatherCard weather={weather} />
                 </section>
             )}
 
